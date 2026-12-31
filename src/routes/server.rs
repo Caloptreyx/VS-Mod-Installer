@@ -21,6 +21,8 @@ use serde_json::json;
 use shared::{
     GetState, State,
     models::{
+        ByUuid,
+        nest::Nest,
         server::{GetServer, Server},
         server_variable::ServerVariable,
         user::{GetPermissionManager, GetUser, PermissionManager},
@@ -157,9 +159,10 @@ async fn environment(
     let wings = Wings::connect(state, server).await?;
     let root = wings.list("", ROOT_MAX_PAGES).await?.unwrap_or_default();
     let root_names: Vec<String> = root.iter().map(|entry| entry.name.to_string()).collect();
+    let nest = Nest::by_uuid_cached(&state.database, server.egg.nest.uuid).await?;
     let detected = detect::is_vintage_story(
         &server.egg.name,
-        &server.egg.nest.name,
+        &nest.name,
         &server.image,
         &server.startup,
         &root_names,

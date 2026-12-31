@@ -159,7 +159,7 @@ async fn environment(
     let root_names: Vec<String> = root.iter().map(|entry| entry.name.to_string()).collect();
     let detected = detect::is_vintage_story(
         &server.egg.name,
-        &server.nest.name,
+        &server.egg.nest.name,
         &server.image,
         &server.startup,
         &root_names,
